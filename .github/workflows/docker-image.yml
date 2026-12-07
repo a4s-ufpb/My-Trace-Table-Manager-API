@@ -35,7 +35,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/my-trace-table:${{ steps.vars.outputs.tag }}
+          tags: ghcr.io/${{ github.repository_owner }}/my-trace-table-manager:${{ steps.vars.outputs.tag }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
 
