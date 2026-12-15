@@ -36,7 +36,6 @@ public class User implements Serializable, UserDetails {
     @OneToMany(mappedBy = "creator")
     List<TraceTable> traceTables = new ArrayList<>();
 
-    public User() {}
 
     public User(UserRequest userRequest) {
         this.name = userRequest.name();
