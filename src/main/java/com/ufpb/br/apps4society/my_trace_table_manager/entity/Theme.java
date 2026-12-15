@@ -25,18 +25,10 @@ public class Theme implements Serializable {
     @ManyToMany(mappedBy = "themes")
     private List<TraceTable> traceTables = new ArrayList<>();
 
-    public Theme() {}
 
     public Theme(ThemeRequest themeRequest, User creator) {
         this.name = themeRequest.name();
         this.creator = creator;
-    }
-
-    public Theme(Long id, String name, User creator, List<TraceTable> traceTables) {
-        this.id = id;
-        this.name = name;
-        this.creator = creator;
-        this.traceTables = traceTables;
     }
 
     public Long getId() { return id; }

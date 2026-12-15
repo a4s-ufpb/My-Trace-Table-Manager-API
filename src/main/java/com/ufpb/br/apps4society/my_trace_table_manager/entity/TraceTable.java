@@ -47,7 +47,6 @@ public class TraceTable implements Serializable {
     @JoinTable(name = "trace_table_theme", joinColumns = @JoinColumn(name = "trace_table_id"), inverseJoinColumns = @JoinColumn(name = "theme_id"))
     private List<Theme> themes = new ArrayList<>();
 
-    public TraceTable() {}
 
     public TraceTable(TraceTableRequest traceTableRequest, User creator, List<Theme> themes) {
         this.exerciseName = traceTableRequest.exerciseName();
