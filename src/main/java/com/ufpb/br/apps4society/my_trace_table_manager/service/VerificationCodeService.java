@@ -10,26 +10,31 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 
 @Service
-@RequiredArgsConstructor
 public class VerificationCodeService {
 
     private static final int EXPIRY_MINUTES = 15;
     private final VerificationCodeRepository repository;
     private final EmailService emailService;
 
+    public VerificationCodeService(VerificationCodeRepository repository, EmailService emailService) {
+        this.repository = repository;
+        this.emailService = emailService;
+    }
+
     public void enviarCodigo(String email, VerificationCodeType tipo) {
         repository.deleteAllByEmailAndType(email, tipo);
 
         String codigo = gerarCodigo();
 
-        VerificationCode vc = VerificationCode.builder()
-                .email(email)
-                .code(codigo)
-                .type(tipo)
-                .used(false)
-                .createdAt(LocalDateTime.now())
-                .expiresAt(LocalDateTime.now().plusMinutes(EXPIRY_MINUTES))
-                .build();
+        VerificationCode vc = new VerificationCode(
+                null,
+                email,
+                codigo,
+                tipo,
+                false,
+                LocalDateTime.now().plusMinutes(EXPIRY_MINUTES),
+                LocalDateTime.now()
+        );
 
         repository.save(vc);
         emailService.enviarCodigoVerificacao(email, codigo, tipo.name());

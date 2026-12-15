@@ -13,7 +13,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     UserDetails findByEmail(String email);
     Page<User> findByNameStartsWithIgnoreCase(String name, Pageable pageable);
 
-    @Query("SELECT u FROM tb_user u WHERE u.role = 'PROFESSOR'")
+    @Query("SELECT u FROM tb_user u WHERE u.role = 'PROFESSOR' OR u.role = 'ADMIN'")
     Page<User> findAllProfessors(Pageable pageable);
 
     Optional<User> findUserByEmail(String email);

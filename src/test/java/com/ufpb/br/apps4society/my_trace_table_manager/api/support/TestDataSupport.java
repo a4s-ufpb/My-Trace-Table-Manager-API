@@ -82,14 +82,15 @@ public class TestDataSupport {
     public VerificationCode prepararCodigo(String email, String code) {
         User user = userRepository.findUserByEmail(email).get();
 
-        VerificationCode vc = VerificationCode.builder()
-                .email(user.getEmail())
-                .code(code)
-                .type(VerificationCodeType.PASSWORD_RESET)
-                .used(false)
-                .createdAt(LocalDateTime.now())
-                .expiresAt(LocalDateTime.now().plusMinutes(15))
-                .build();
+        VerificationCode vc = new VerificationCode(
+                null,
+                user.getEmail(),
+                code,
+                VerificationCodeType.PASSWORD_RESET,
+                false,
+                LocalDateTime.now().plusMinutes(15),
+                LocalDateTime.now()
+        );
 
         return verificationCodeRepository.save(vc);
     }
@@ -97,14 +98,15 @@ public class TestDataSupport {
     public VerificationCode prepararCodigoExpirado(String email, String code) {
         User user = userRepository.findUserByEmail(email).get();
 
-        VerificationCode vc = VerificationCode.builder()
-                .email(user.getEmail())
-                .code(code)
-                .type(VerificationCodeType.PASSWORD_RESET)
-                .used(false)
-                .createdAt(LocalDateTime.now())
-                .expiresAt(LocalDateTime.now().minusMinutes(1))
-                .build();
+        VerificationCode vc = new VerificationCode(
+                null,
+                user.getEmail(),
+                code,
+                VerificationCodeType.PASSWORD_RESET,
+                false,
+                LocalDateTime.now().minusMinutes(1),
+                LocalDateTime.now()
+        );
 
         return verificationCodeRepository.save(vc);
     }
@@ -112,40 +114,43 @@ public class TestDataSupport {
     public VerificationCode prepararCodigoUsado(String email, String code) {
         User user = userRepository.findUserByEmail(email).get();
 
-        VerificationCode vc = VerificationCode.builder()
-                .email(user.getEmail())
-                .code(code)
-                .type(VerificationCodeType.PASSWORD_RESET)
-                .used(true)
-                .createdAt(LocalDateTime.now())
-                .expiresAt(LocalDateTime.now().plusMinutes(15))
-                .build();
+        VerificationCode vc = new VerificationCode(
+                null,
+                user.getEmail(),
+                code,
+                VerificationCodeType.PASSWORD_RESET,
+                true,
+                LocalDateTime.now().plusMinutes(15),
+                LocalDateTime.now()
+        );
 
         return verificationCodeRepository.save(vc);
     }
 
     public VerificationCode prepararCodigoRegistro(String email, String code) {
-        VerificationCode vc = VerificationCode.builder()
-                .email(email)
-                .code(code)
-                .type(VerificationCodeType.REGISTRATION)
-                .used(false)
-                .createdAt(LocalDateTime.now())
-                .expiresAt(LocalDateTime.now().plusMinutes(15))
-                .build();
+        VerificationCode vc = new VerificationCode(
+                null,
+                email,
+                code,
+                VerificationCodeType.REGISTRATION,
+                false,
+                LocalDateTime.now().plusMinutes(15),
+                LocalDateTime.now()
+        );
 
         return verificationCodeRepository.save(vc);
     }
 
     public VerificationCode prepararCodigoRegistroExpirado(String email, String code) {
-        VerificationCode vc = VerificationCode.builder()
-                .email(email)
-                .code(code)
-                .type(VerificationCodeType.REGISTRATION)
-                .used(false)
-                .createdAt(LocalDateTime.now())
-                .expiresAt(LocalDateTime.now().minusMinutes(1))
-                .build();
+        VerificationCode vc = new VerificationCode(
+                null,
+                email,
+                code,
+                VerificationCodeType.REGISTRATION,
+                false,
+                LocalDateTime.now().minusMinutes(1),
+                LocalDateTime.now()
+        );
 
         return verificationCodeRepository.save(vc);
     }

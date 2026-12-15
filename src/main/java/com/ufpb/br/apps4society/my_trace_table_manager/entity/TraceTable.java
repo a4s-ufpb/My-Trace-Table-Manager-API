@@ -16,7 +16,6 @@ import com.ufpb.br.apps4society.my_trace_table_manager.util.TableSerializationUt
 @Entity(name = "tb_trace_table")
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
 public class TraceTable implements Serializable {
 
     @Id
@@ -48,6 +47,8 @@ public class TraceTable implements Serializable {
     @JoinTable(name = "trace_table_theme", joinColumns = @JoinColumn(name = "trace_table_id"), inverseJoinColumns = @JoinColumn(name = "theme_id"))
     private List<Theme> themes = new ArrayList<>();
 
+    public TraceTable() {}
+
     public TraceTable(TraceTableRequest traceTableRequest, User creator, List<Theme> themes) {
         this.exerciseName = traceTableRequest.exerciseName();
         this.programmingLanguage = traceTableRequest.programmingLanguage();
@@ -58,6 +59,27 @@ public class TraceTable implements Serializable {
         this.creator = creator;
         this.themes = themes;
     }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getExerciseName() { return exerciseName; }
+    public void setExerciseName(String exerciseName) { this.exerciseName = exerciseName; }
+    public String getImgName() { return imgName; }
+    public void setImgName(String imgName) { this.imgName = imgName; }
+    public String getProgrammingLanguage() { return programmingLanguage; }
+    public void setProgrammingLanguage(String programmingLanguage) { this.programmingLanguage = programmingLanguage; }
+    public String getHeader() { return header; }
+    public void setHeader(String header) { this.header = header; }
+    public String getShownTraceTable() { return shownTraceTable; }
+    public void setShownTraceTable(String shownTraceTable) { this.shownTraceTable = shownTraceTable; }
+    public String getExpectedTraceTable() { return expectedTraceTable; }
+    public void setExpectedTraceTable(String expectedTraceTable) { this.expectedTraceTable = expectedTraceTable; }
+    public String getTypeTable() { return typeTable; }
+    public void setTypeTable(String typeTable) { this.typeTable = typeTable; }
+    public User getCreator() { return creator; }
+    public void setCreator(User creator) { this.creator = creator; }
+    public List<Theme> getThemes() { return themes; }
+    public void setThemes(List<Theme> themes) { this.themes = themes; }
 
     public TraceTableResponse entityToResponse(MinioService minioService) {
         return new TraceTableResponse(

@@ -5,6 +5,8 @@ import com.ufpb.br.apps4society.my_trace_table_manager.service.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -101,6 +103,20 @@ public class ErrorExceptionHandler {
     public ResponseEntity<ErrorResponse> validationErro(IllegalArgumentException e, HttpServletRequest request){
         HttpStatus status = HttpStatus.BAD_REQUEST;
         ErrorResponse erroResponse = new ErrorResponse(Instant.now(),status.value(),e.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(status).body(erroResponse);
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> badCredentialsErro(BadCredentialsException e, HttpServletRequest request){
+        HttpStatus status = HttpStatus.UNAUTHORIZED;
+        ErrorResponse erroResponse = new ErrorResponse(Instant.now(),status.value(),"Credenciais inválidas. Verifique seu email e senha.",request.getRequestURI());
+        return ResponseEntity.status(status).body(erroResponse);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> authenticationErro(AuthenticationException e, HttpServletRequest request){
+        HttpStatus status = HttpStatus.UNAUTHORIZED;
+        ErrorResponse erroResponse = new ErrorResponse(Instant.now(),status.value(),"Falha na autenticação. Verifique suas credenciais.",request.getRequestURI());
         return ResponseEntity.status(status).body(erroResponse);
     }
 }

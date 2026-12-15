@@ -7,7 +7,6 @@ import com.ufpb.br.apps4society.my_trace_table_manager.service.UserService;
 import com.ufpb.br.apps4society.my_trace_table_manager.service.VerificationCodeService;
 import com.ufpb.br.apps4society.my_trace_table_manager.service.exception.UserAlreadyExistsException;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,11 +15,15 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/v1/verification")
-@RequiredArgsConstructor
 public class VerificationController {
 
     private final VerificationCodeService verificationCodeService;
     private final UserService userService;
+
+    public VerificationController(VerificationCodeService verificationCodeService, UserService userService) {
+        this.verificationCodeService = verificationCodeService;
+        this.userService = userService;
+    }
 
     @PostMapping("/registration/send")
     public ResponseEntity<Void> enviarCodigoCadastro(@RequestBody @Valid SendVerificationCodeDTO dto)

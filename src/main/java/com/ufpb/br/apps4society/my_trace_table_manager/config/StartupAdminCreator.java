@@ -32,7 +32,7 @@ public class StartupAdminCreator implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (userRepository.findByEmail(adminEmail) == null) {
+        if (userRepository.findUserByEmail(adminEmail).isEmpty()) {
             User admin = new User();
             admin.setName("Administrador");
             admin.setEmail(adminEmail);

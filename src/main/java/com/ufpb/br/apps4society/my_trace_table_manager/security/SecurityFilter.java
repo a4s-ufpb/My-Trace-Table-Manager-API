@@ -59,6 +59,7 @@ public class SecurityFilter extends OncePerRequestFilter {
             (method.equals("POST") && path.equals("/v1/user/login")) ||
             (method.equals("POST") && path.startsWith("/v1/trace/check")) ||
             (method.equals("GET") && path.startsWith("/v1/trace")) ||
+            (method.equals("GET") && path.startsWith("/v1/theme/user/")) ||
             path.startsWith("/v3/api-docs") ||
             path.startsWith("/swagger-ui") ||
             path.startsWith("/swagger-resources") ||

@@ -14,7 +14,6 @@ import java.util.List;
 @Entity(name = "tb_theme")
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
 public class Theme implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,10 +25,28 @@ public class Theme implements Serializable {
     @ManyToMany(mappedBy = "themes")
     private List<TraceTable> traceTables = new ArrayList<>();
 
+    public Theme() {}
+
     public Theme(ThemeRequest themeRequest, User creator) {
         this.name = themeRequest.name();
         this.creator = creator;
     }
+
+    public Theme(Long id, String name, User creator, List<TraceTable> traceTables) {
+        this.id = id;
+        this.name = name;
+        this.creator = creator;
+        this.traceTables = traceTables;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public User getCreator() { return creator; }
+    public void setCreator(User creator) { this.creator = creator; }
+    public List<TraceTable> getTraceTables() { return traceTables; }
+    public void setTraceTables(List<TraceTable> traceTables) { this.traceTables = traceTables; }
 
     public ThemeResponse entityToResponse() {
         return new ThemeResponse(id, name, creator.entityToResponse());

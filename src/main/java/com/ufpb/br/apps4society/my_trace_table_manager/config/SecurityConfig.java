@@ -45,6 +45,8 @@ public class SecurityConfig {
                     request.requestMatchers(HttpMethod.POST, "/v1/user/login").permitAll();
                     request.requestMatchers(HttpMethod.POST, "/v1/verification/**").permitAll();
                     request.requestMatchers(HttpMethod.GET, "/v1/user/all").permitAll();
+                    request.requestMatchers(HttpMethod.GET, "/v1/user/allProfessors").permitAll();
+                    request.requestMatchers(HttpMethod.GET, "/v1/theme/user/**").permitAll();
                     request.requestMatchers(HttpMethod.GET, "/v1/theme/**").authenticated();
                     request.requestMatchers(HttpMethod.POST, "/v1/trace/check/**").permitAll();
                     request.requestMatchers(HttpMethod.GET, "/v1/trace/**").permitAll();

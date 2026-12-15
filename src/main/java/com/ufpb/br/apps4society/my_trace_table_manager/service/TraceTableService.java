@@ -6,6 +6,7 @@ import com.ufpb.br.apps4society.my_trace_table_manager.dto.tracetable.CellErrorR
 import com.ufpb.br.apps4society.my_trace_table_manager.dto.tracetable.TraceTableRequest;
 import com.ufpb.br.apps4society.my_trace_table_manager.dto.tracetable.TraceTableResponse;
 import com.ufpb.br.apps4society.my_trace_table_manager.entity.*;
+import com.ufpb.br.apps4society.my_trace_table_manager.entity.role.Role;
 import com.ufpb.br.apps4society.my_trace_table_manager.repository.AnswerRepository;
 import com.ufpb.br.apps4society.my_trace_table_manager.repository.ThemeRepository;
 import com.ufpb.br.apps4society.my_trace_table_manager.repository.TraceTableRepository;
@@ -65,8 +66,9 @@ public class TraceTableService {
             throw new ThemeNotFoundException("Nenhum tema encontrado para os IDs fornecidos");
         }
 
-        if (!userId.equals(loggedUser.getId())) {
-            throw new UserNotHavePermissionException("Não é possível criar um tema para outro usuário");
+        // Admins podem criar trace tables para outros usuários, professores apenas para si mesmos
+        if (!userId.equals(loggedUser.getId()) && loggedUser.getRole() != Role.ADMIN) {
+            throw new UserNotHavePermissionException("Não é possível criar uma tabela de rastreamento para outro usuário");
         }
 
         String imgName = handleImageUpload(image);

@@ -30,5 +30,5 @@ minio:
   bucket-name: test
   public-url: http://localhost:9000
 
-ADMIN_EMAIL: admin@test.com
-ADMIN_PASSWORD: password
+ADMIN_EMAIL: admin@trace-table.com
+ADMIN_PASSWORD: admin123

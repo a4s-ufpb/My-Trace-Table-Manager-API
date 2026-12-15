@@ -12,10 +12,6 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "verification_code")
-@Data
-@Builder
-@AllArgsConstructor
-@NoArgsConstructor
 public class VerificationCode {
 
     @Id
@@ -40,6 +36,33 @@ public class VerificationCode {
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
+
+    public VerificationCode() {}
+
+    public VerificationCode(UUID id, String email, String code, VerificationCodeType type, boolean used, LocalDateTime expiresAt, LocalDateTime createdAt) {
+        this.id = id;
+        this.email = email;
+        this.code = code;
+        this.type = type;
+        this.used = used;
+        this.expiresAt = expiresAt;
+        this.createdAt = createdAt;
+    }
+
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+    public VerificationCodeType getType() { return type; }
+    public void setType(VerificationCodeType type) { this.type = type; }
+    public boolean isUsed() { return used; }
+    public void setUsed(boolean used) { this.used = used; }
+    public LocalDateTime getExpiresAt() { return expiresAt; }
+    public void setExpiresAt(LocalDateTime expiresAt) { this.expiresAt = expiresAt; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
     public boolean isExpired() {
         return LocalDateTime.now().isAfter(expiresAt);

@@ -5,6 +5,7 @@ import com.ufpb.br.apps4society.my_trace_table_manager.dto.theme.ThemeResponse;
 import com.ufpb.br.apps4society.my_trace_table_manager.entity.Theme;
 import com.ufpb.br.apps4society.my_trace_table_manager.entity.TraceTable;
 import com.ufpb.br.apps4society.my_trace_table_manager.entity.User;
+import com.ufpb.br.apps4society.my_trace_table_manager.entity.role.Role;
 import com.ufpb.br.apps4society.my_trace_table_manager.repository.ThemeRepository;
 import com.ufpb.br.apps4society.my_trace_table_manager.repository.TraceTableRepository;
 import com.ufpb.br.apps4society.my_trace_table_manager.repository.UserRepository;
@@ -39,7 +40,11 @@ public class ThemeService {
         User creator = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException("Usuário não encontrado"));
 
-        if (!userId.equals(loggedUserId)) {
+        User loggedUser = userRepository.findById(loggedUserId)
+                .orElseThrow(() -> new UserNotFoundException("Usuário logado não encontrado"));
+
+        // Admins podem criar temas para outros usuários, professores apenas para si mesmos
+        if (!userId.equals(loggedUserId) && loggedUser.getRole() != Role.ADMIN) {
             throw new UserNotHavePermissionException("Não é possível criar um tema para outro usuário");
         }
 
